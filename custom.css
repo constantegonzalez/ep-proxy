@@ -1,0 +1,30 @@
+html.dark .ep-logo {
+    background: url(/ep-content/branding/logo-white.svg) 0 7px no-repeat;
+}
+html.light .ep-logo {
+    background: url(/ep-content/branding/logo-black.svg) 0 7px no-repeat;
+}
+
+.ep-logo {
+    background-size: 100%;
+    width: 314px;
+    line-height: initial;
+    height: 55px;
+    align-self: center;
+    margin-bottom: 25px;
+}
+
+.ep-tos-link {
+	margin-top: 20px;
+}
+
+.ep-tos-link a {
+	color: #0098ff!important;
+}
+.ep-tos-link a.contact-us {
+	place-content: center;
+}
+
+#logo {
+	width: 48px;
+}

@@ -1,0 +1,45 @@
+services:
+  ep-proxy:
+    image: nginx:1.27-alpine
+    depends_on:
+      - db
+      - open-share-api
+    ports:
+      - "3000:80"
+    volumes:
+      - .:/usr/share/nginx/html/ep-content:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: share
+    volumes:
+      - share_data:/var/lib/postgresql/data
+
+  open-share-api:
+    build:
+      context: ../share
+    image: open-share-api:latest
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: share
+      PGPORT: 5432
+      PORT: 3002
+      SHARE_LIFESPAN_DAYS: 7
+      SHARE_BASE_URL: /share
+    depends_on:
+      - db
+    ports:
+      - "3002:3002"
+
+volumes:
+  share_data: {}
